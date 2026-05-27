@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floravia 🌸</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(to bottom,#c9f7d4,#e8ffe8,#ffffff);
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+color:#2f4f4f;
+}
+
+.container{
+z-index:2;
+padding:20px;
+}
+
+h1{
+font-size:60px;
+color:#4d8f6c;
+text-shadow:0 0 10px white;
+}
+
+p{
+margin-top:15px;
+font-size:18px;
+line-height:1.7;
+}
+
+.quote{
+margin-top:20px;
+font-size:17px;
+opacity:0.8;
+}
+
+button{
+margin-top:25px;
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:#8fd3a7;
+color:white;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.flower{
+position:absolute;
+font-size:25px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+.butterfly{
+position:absolute;
+font-size:28px;
+animation:fly 12s linear infinite;
+}
+
+.cloud{
+position:absolute;
+font-size:60px;
+opacity:0.5;
+animation:cloud 30s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(-10px);
+}
+50%{
+transform:translateY(10px);
+}
+100%{
+transform:translateY(-10px);
+}
+}
+
+@keyframes fly{
+0%{
+left:-10%;
+top:20%;
+}
+
+50%{
+top:35%;
+}
+
+100%{
+left:110%;
+top:20%;
+}
+}
+
+@keyframes cloud{
+0%{
+left:-20%;
+}
+
+100%{
+left:120%;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cloud" style="top:10%; animation-delay:0s;">☁️</div>
+<div class="cloud" style="top:25%; animation-delay:10s;">☁️</div>
+
+<div class="butterfly">🦋</div>
+
+<div class="container">
+
+<h1>🌸 FLORAVIA</h1>
+
+<p>
+selamat datang di taman kecil penuh ketenangan dan harapan 🌿
+</p>
+
+<div class="quote" id="quote">
+“pelan pelan saja, bunga pun mekar pada waktunya.”
+</div>
+
+<button onclick="toggleMusic()">
+🎧 Putar Musik
+</button>
+
+</div>
+
+<audio id="music" loop>
+<source src="https://files.catbox.moe/lrphkt.mp3" type="audio/mp4">
+</audio>
+
+<script>
+
+for(let i=0;i<25;i++){
+
+let flower=document.createElement('div');
+
+flower.classList.add('flower');
+
+flower.innerHTML='🌸';
+
+flower.style.left=Math.random()*100+'vw';
+
+flower.style.top=Math.random()*100+'vh';
+
+flower.style.animationDuration=
+(Math.random()*5+3)+'s';
+
+document.body.appendChild(flower);
+
+}
+
+const music=document.getElementById('music');
+
+let isPlaying=false;
+
+function toggleMusic(){
+
+if(!isPlaying){
+
+music.play();
+
+isPlaying=true;
+
+}else{
+
+music.pause();
+
+isPlaying=false;
+
+}
+
+}
+
+const quotes=[
+
+"pelan pelan saja, bunga pun mekar pada waktunya 🌸",
+
+"hal baik sedang tumbuh untukmu 🌿",
+
+"bahkan kupu kupu pernah menjadi ulat 🦋",
+
+"langit cerah datang setelah hujan ☁️",
+
+"dirimu berharga walau sering merasa lelah ✨"
+
+];
+
+setInterval(()=>{
+
+const random=
+Math.floor(Math.random()*quotes.length);
+
+document.getElementById('quote').innerHTML=
+quotes[random];
+
+},4000);
+
+</script>
+
+</body>
+</html>
